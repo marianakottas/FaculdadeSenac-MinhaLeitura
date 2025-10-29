@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Busca de Livros</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#8d6e63" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+    
+    <h1 class="handwritten-title">Minha Leitura !</h1>
+    <div id="message" class="message"></div>
+    
+    <!-- GRUPO DE BUSCA -->
+    <div class="search-group">
+      <input type="text" id="searchInput" placeholder="Digite o nome do livro ou autor..." />
+      <button onclick="searchBooks()" class="primary-search-button">Buscar</button>
+    </div>
+    
+    <!-- BOTÕES SECUNDÁRIOS -->
+    <div class="secondary-buttons">
+      
+      <!-- FÓRUM: Com a classe 'secondary-button-item' aplicada -->
+      <a href="https://www.reddit.com/r/books/" target="_blank" class="secondary-button-item forum-button handwritten-button-text">
+        Fórum de Leitores
+      </a>
+
+      <!-- FOTO: Com a classe 'secondary-button-item' aplicada -->
+      <a href="#" onclick="openPhotoModal(); return false;" class="secondary-button-item photo-button handwritten-button-text">
+        Foto & Comentário
+      </a>
+    </div>
+    
+    <!-- RESULTADOS DA BUSCA (AGORA VAZIO) -->
+    <div id="results">
+        <!-- Os resultados serão exibidos aqui após uma busca -->
+    </div>
+  </div>
+  
+  <!-- MODAL DE DESCRIÇÃO DO LIVRO -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+
+  <!-- MODAL DE FOTO/CÂMERA -->
+  <div id="photoModal" class="modal">
+    <div class="modal-content photo-content">
+      <span class="close" onclick="closePhotoModal()">&times;</span>
+      <h2>Compartilhe sua Leitura!</h2>
+
+      <div class="camera-area">
+        <video id="videoElement" autoplay></video>
+        <canvas id="canvasElement" style="display:none;"></canvas>
+        <img id="photoPreview" style="display:none;" />
+      </div>
+
+      <button id="takePhotoButton" onclick="takePhoto()">Tirar Foto</button>
+
+      <textarea id="commentInput" placeholder="Deixe seu comentário (Ex: 'Adorei este livro!')..."></textarea>
+      
+      <button onclick="submitComment()">Enviar e Compartilhar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

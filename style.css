@@ -1,0 +1,391 @@
+/* ======== ESTILO GERAL ======== */
+:root {
+  /* Cores para a nova estética (Tons de Terra e Papel) */
+  --color-text-dark: #4b3832; /* Marrom escuro para o texto */
+  --color-text-medium: #7a6156; /* Marrom médio */
+  --color-text-light: #ffffff; /* Cor de texto clara (adicionada) */
+  --color-light-background: #fff8e1; /* Fundo creme/papel claro */
+  --color-card-bg: #fdf5e6; /* Creme mais claro para cards */
+  --color-button-primary: #8d6e63; /* Marrom suave para o botão Buscar */
+  --color-button-secondary: #a1887f; /* Tom mais claro para o botão Fórum */
+  --color-button-photo: #e09950; /* Laranja/Terra para o botão Foto */
+  --color-shadow-subtle: rgba(0, 0, 0, 0.08); /* Sombra muito suave */
+  --color-link-hover: #795548;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #fffaf0; /* Fundo geral muito claro */
+  background-image: url('img/textura\ de\ papel\ amassado.jpg');
+  margin: 0;
+  padding: 30px 20px;
+  color: var(--color-text-dark);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Contêiner Principal */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--color-card-bg);
+  padding: 40px;
+  border-radius: 15px; 
+  box-shadow: 0 5px 20px var(--color-shadow-subtle);
+  text-align: center;
+  border: 1px solid #efebe9;
+}
+
+/* Título com fonte personalizada (Caveat é a caligrafia) */
+.handwritten-title {
+  font-family: 'Caveat', cursive; 
+  margin-bottom: 30px;
+  font-size: 48px; 
+  color: var(--color-text-dark);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* =================================================== */
+/* AGRUPAMENTO E ALINHAMENTO DA BARRA DE BUSCA */
+/* =================================================== */
+
+.search-group {
+    text-align: center; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* Estilos para o input */
+#searchInput {
+    flex-grow: 1; 
+    max-width: 550px; 
+    padding: 12px 14px;
+    font-size: 16px;
+    border: 1px solid #d7ccc8; 
+    border-radius: 8px 0 0 8px; /* Cantos arredondados só na esquerda */
+    outline: none;
+    background: var(--color-card-bg);
+    color: var(--color-text-dark);
+    vertical-align: middle;
+    box-shadow: inset 0 1px 3px var(--color-shadow-subtle);
+    margin-right: 0;
+}
+
+/* Botão Buscar (Primário) - Usando a nova classe 'primary-search-button' */
+.primary-search-button {
+    background-color: var(--color-button-primary);
+    padding: 12px 20px;
+    font-size: 16px;
+    margin-left: 0; 
+    border-radius: 0 8px 8px 0; /* Cantos arredondados só na direita */
+    min-width: 120px; 
+    text-transform: uppercase;
+    color: var(--color-text-light);
+    border: none;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    font-weight: 500;
+    vertical-align: middle;
+    cursor: pointer;
+}
+.primary-search-button:hover {
+    background-color: #795548;
+    box-shadow: 0 3px 8px rgba(136, 107, 86, 0.4);
+    transform: translateY(-1px);
+}
+
+/* =================================================== */
+/* BOTÕES SECUNDÁRIOS: CORREÇÃO E ESTILO DE BOTÃO */
+/* =================================================== */
+
+.secondary-buttons {
+    max-width: 670px; 
+    width: 100%;
+    margin: 15px auto 0 auto; 
+    
+    display: flex;
+    gap: 15px; 
+    justify-content: center;
+    align-items: center;
+}
+
+/* Aplica a tipografia manuscrita (Caveat) */
+.handwritten-button-text {
+    font-family: 'Caveat', cursive; 
+    font-size: 24px; 
+    font-weight: 700;
+    text-transform: none; 
+    letter-spacing: 0;
+    line-height: 1; 
+}
+
+/* Regras de largura e padding para os botões secundários */
+.secondary-button-item {
+    flex-grow: 1; 
+    flex-basis: 0; 
+    
+    padding: 15px 10px; 
+    text-align: center;
+    box-sizing: border-box; 
+    margin: 0; 
+    border-radius: 8px; /* Cantos arredondados */
+    color: var(--color-text-light) !important; /* Texto claro */
+    text-decoration: none; /* Remove sublinhado */
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    
+    display: block; 
+    border: none;
+}
+
+/* Botão Fórum */
+.forum-button {
+    background-color: var(--color-button-secondary);
+}
+.forum-button:hover {
+    background-color: var(--color-link-hover);
+    box-shadow: 0 3px 8px rgba(161, 136, 127, 0.4);
+    transform: translateY(-1px);
+}
+
+/* Botão Foto */
+.photo-button {
+    background-color: var(--color-button-photo); 
+}
+.photo-button:hover {
+    background-color: #c98444;
+    box-shadow: 0 3px 8px rgba(224, 153, 80, 0.4);
+    transform: translateY(-1px);
+}
+
+
+/* ======== RESULTADOS ======== */
+#results {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px; 
+  justify-items: center;
+}
+
+/* ======== CARD DO LIVRO ======== */
+.book {
+  background: var(--color-card-bg);
+  border-radius: 10px; 
+  overflow: hidden;
+  border: 1px solid #ede7e4; 
+  box-shadow: 0 3px 10px var(--color-shadow-subtle);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+  max-width: 220px;
+}
+
+.book:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.book img {
+  width: 100%;
+  height: 280px; 
+  object-fit: cover;
+  border-bottom: 1px solid #ede7e4;
+  background-color: #efebe9;
+}
+
+.book-info {
+  padding: 15px;
+  color: var(--color-text-dark);
+}
+
+.book-info h3 {
+  font-size: 17px;
+  margin: 0 0 5px;
+  color: var(--color-button-primary);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.book-info .author {
+  font-size: 14px;
+  color: var(--color-text-medium);
+  margin: 3px 0;
+}
+
+.book-info .year {
+  font-size: 13px;
+  color: #a1887f;
+}
+
+/* ======== MODAL ======== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(75, 56, 50, 0.6);
+}
+
+.modal-content {
+  background-color: var(--color-card-bg);
+  margin: 8% auto;
+  padding: 35px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 650px; 
+  color: var(--color-text-dark);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  animation: fadeIn 0.4s ease-out;
+  border: 1px solid #d7ccc8;
+}
+
+.modal-content h2 {
+  font-family: 'Caveat', cursive; 
+  font-size: 38px;
+  color: var(--color-button-primary);
+  margin-bottom: 20px;
+}
+
+.modal-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-text-dark);
+  text-align: justify;
+}
+
+.close {
+  color: #a1887f;
+  float: right;
+  font-size: 30px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.close:hover {
+  color: var(--color-text-dark);
+}
+
+/* ======== MODAL DE FOTO (CÂMERA) ======== */
+.photo-content {
+  max-width: 500px;
+  text-align: center;
+}
+
+.camera-area {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #333;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px dashed #d7ccc8;
+}
+
+#videoElement, #photoPreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#commentInput {
+  width: calc(100% - 20px);
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #d7ccc8;
+  border-radius: 8px;
+  resize: vertical;
+  min-height: 100px;
+  font-size: 15px;
+  color: var(--color-text-dark);
+  background: #fffdfa;
+}
+
+/* Ajusta os botões do modal de foto */
+.photo-content button {
+    background-color: var(--color-button-primary);
+    padding: 12px 20px;
+    font-size: 16px;
+    margin: 10px 5px;
+    border-radius: 8px;
+    min-width: 140px; 
+    text-transform: uppercase;
+    color: var(--color-text-light);
+    border: none;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    font-weight: 500;
+    cursor: pointer;
+}
+.photo-content button:hover {
+    background-color: #795548;
+    transform: translateY(-1px);
+}
+
+/* ======== ANIMAÇÕES ======== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ======== MENSAGEM DE AVISO ======== */
+.message {
+  display: none;
+  margin-bottom: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease;
+  text-align: left;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.message.info {
+  background-color: rgba(136, 107, 86, 0.1);
+  color: var(--color-button-primary);
+  border: 1px solid rgba(136, 107, 86, 0.3);
+}
+
+.message.warning {
+  background-color: rgba(224, 153, 80, 0.1);
+  color: var(--color-button-photo);
+  border: 1px solid rgba(224, 153, 80, 0.4);
+}
+
+/* ======== MEDIA QUERIES (Responsividade) ======== */
+@media (max-width: 700px) {
+    .container {
+        padding: 20px;
+    }
+    .search-group, .secondary-buttons {
+        flex-direction: column;
+        gap: 10px;
+        max-width: 100%;
+    }
+    #searchInput, .primary-search-button, .secondary-button-item {
+        width: 100%;
+        border-radius: 8px !important; 
+        margin: 0;
+    }
+    .primary-search-button {
+        margin-top: 10px;
+    }
+    #results {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+}
