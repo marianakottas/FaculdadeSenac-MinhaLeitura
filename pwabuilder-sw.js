@@ -1,10 +1,8 @@
-// This is the "Offline page" service worker
 
 importScripts('https://storage.googleapis.com/workbox-cdn/releases/5.1.2/workbox-sw.js');
 
 const CACHE = "pwabuilder-page";
 
-// CORRIGIDO: O fallback offline agora aponta para a página principal.
 const offlineFallbackPage = "offline.html"; 
 
 self.addEventListener("message", (event) => {

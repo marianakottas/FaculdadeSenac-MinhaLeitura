@@ -1,7 +1,4 @@
-// =================================================================
-// 💬 FUNÇÃO DE MENSAGEM DE AVISO
-// =================================================================
-function showMessage(text, type = "info") {
+function showMessage(text, type) {
   const messageDiv = document.getElementById("message");
   messageDiv.textContent = text;
   messageDiv.className = `message ${type}`;
@@ -11,15 +8,11 @@ function showMessage(text, type = "info") {
   }, 5000);
 }
 
-// =================================================================
-// 📚 FUNÇÃO PRINCIPAL DE BUSCA (COORDENA AS DUAS APIs)
-// =================================================================
 async function searchBooks() {
   let query = document.getElementById("searchInput").value.trim();
   const resultsDiv = document.getElementById("results");
   resultsDiv.innerHTML = "Carregando...";
 
-  // Verifica se o texto é muito longo
   if (query.length > 500) {
     showMessage(
       "⚠️ O texto digitado é muito longo. A pesquisa foi encurtada para caber no limite da API.",
@@ -28,7 +21,6 @@ async function searchBooks() {
     query = query.substring(0, 500);
   }
 
-  // Se a busca for vazia, interrompe
   if (!query) {
     resultsDiv.innerHTML = "Por favor, digite um termo de busca.";
     return;
@@ -36,7 +28,6 @@ async function searchBooks() {
 
   const authorQuery = query;
 
-  // Chamadas paralelas para as duas APIs
   const [googleResults, openLibraryResults] = await Promise.all([
     searchGoogleBooks(authorQuery),
     searchOpenLibrary(authorQuery),
@@ -46,14 +37,10 @@ async function searchBooks() {
     return [[], []];
   });
 
-  // Combina e renderiza os resultados
   const allResults = [...googleResults, ...openLibraryResults];
   renderResults(allResults, resultsDiv);
 }
 
-// =================================================================
-// 🔍 FUNÇÃO 1: GOOGLE BOOKS API (Ordena pelo Mais Novo)
-// =================================================================
 async function searchGoogleBooks(query) {
   const apiQuery = `inauthor:${query}`;
   const URL = `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(
@@ -81,9 +68,6 @@ async function searchGoogleBooks(query) {
   return [];
 }
 
-// =================================================================
-// 📚 FUNÇÃO 2: OPEN LIBRARY API
-// =================================================================
 async function searchOpenLibrary(query) {
   const response = await fetch(
     `https://openlibrary.org/search.json?author=${encodeURIComponent(query)}`
@@ -109,9 +93,6 @@ async function searchOpenLibrary(query) {
   return [];
 }
 
-// =================================================================
-// 🖼️ FUNÇÃO PARA RENDERIZAR OS RESULTADOS DE AMBAS AS FONTES
-// =================================================================
 function renderResults(books, resultsDiv) {
   resultsDiv.innerHTML = "";
   if (books.length > 0) {
@@ -145,9 +126,6 @@ function renderResults(books, resultsDiv) {
   }
 }
 
-// =================================================================
-// 🟢 FUNÇÕES DO MODAL DE DESCRIÇÃO
-// =================================================================
 function showModal(title, description) {
   const modal = document.getElementById("modal");
   const modalTitle = document.getElementById("modalTitle");
@@ -162,9 +140,6 @@ function closeModal() {
   document.getElementById("modal").style.display = "none";
 }
 
-// =================================================================
-// 📸 FUNÇÕES DE CÂMERA E COMENTÁRIO
-// =================================================================
 let stream;
 
 async function openPhotoModal() {
@@ -241,13 +216,10 @@ function submitComment() {
   closePhotoModal();
 }
 
-// =================================================================
-// ⚙️ REGISTRO DO SERVICE WORKER (PWA)
-// =================================================================
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register("./pwabuilder-sw.js") // CORRIGIDO: Referencia o arquivo correto
+      .register("./pwabuilder-sw.js") 
       .then(() => console.log("✅ Service Worker registrado com sucesso."))
       .catch((err) =>
         console.error("❌ Erro ao registrar o Service Worker:", err)
